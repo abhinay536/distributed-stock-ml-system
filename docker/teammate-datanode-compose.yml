@@ -1,0 +1,14 @@
+services:
+  datanode_remote:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode_remote
+    environment:
+      - CORE_CONF_fs_defaultFS=hdfs://10.55.13.114:9000
+    volumes:
+      - datanode_remote_data:/hadoop/dfs/data
+    ports:
+      - "9864:9864"
+      - "9866:9866"
+
+volumes:
+  datanode_remote_data:
